@@ -17,8 +17,8 @@ public class Prefs {
     public static int sensV = 50, sensH = 50;                    // 굿기 민감도 (작을수록 짧게 밀어도 인식)
     // 툴바
     public static boolean toolbar = true;
-    public static final String[] TOOLS = {"gemini", "history", "target", "naver", "shot", "mic", "copy", "cut", "paste", "undo"};
-    public static final String[] TOOL_NAMES = {"Gemini", "복사 기록·고정 문구", "상황어", "네이버 검색", "화면 캡처", "음성 입력", "복사", "잘라내기", "붙여넣기", "되돌리기"};
+    public static final String[] TOOLS = {"gemini", "history", "target", "naver", "mic", "selall", "copy", "cut", "paste", "undo"};
+    public static final String[] TOOL_NAMES = {"Gemini", "복사 기록·고정 문구", "상황어", "네이버 검색", "음성 입력", "전체 선택", "복사", "잘라내기", "붙여넣기", "되돌리기"};
     public static final boolean[] tool = new boolean[TOOLS.length];
 
     private static String sig = "";

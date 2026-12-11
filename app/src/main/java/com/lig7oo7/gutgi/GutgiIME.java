@@ -388,33 +388,6 @@ public class GutgiIME extends InputMethodService implements KeyboardView.Listene
         return r;
     }
 
-    /** 키보드를 내리고 화면 캡처 (화면 공유 세션이 살아 있으면 동의 없이 바로) */
-    @Override
-    public void takeScreenshot() {
-        commitComposing();
-        requestHideSelf(0);                                   // 키보드 내리기
-        if (ShotService.alive) {
-            ui.postDelayed(() -> {                            // 키보드가 완전히 내려간 뒤
-                ShotService.callback = ok -> ui.post(() -> Toast.makeText(this,
-                        ok ? "캡처 저장됨 (갤러리 › Screenshots)" : "캡처하지 못했어요", Toast.LENGTH_SHORT).show());
-                try {
-                    startService(new Intent(this, ShotService.class).setAction(ShotService.ACTION_CAPTURE));
-                } catch (Exception e) {
-                    ShotService.callback = null;
-                    launchShot();
-                }
-            }, 450);
-        } else {
-            launchShot();
-        }
-    }
-
-    private void launchShot() {
-        Intent i = new Intent(this, ShotActivity.class);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
-        startActivity(i);
-    }
-
     /** 감정 단어 버튼: 방금 넣은 단어가 커서 바로 앞에 그대로 있으면 지우고 새 단어로 교체 */
     @Override
     public void replaceWord(String word) {

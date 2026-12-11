@@ -8,7 +8,7 @@ import android.view.View;
 
 /** 복사·잘라내기·붙여넣기 아이콘을 직접 그린다 (폰 글꼴에 상관없이 똑같이 보이게) */
 public class IconView extends View {
-    public static final int COPY = 0, CUT = 1, PASTE = 2, GEMINI = 3, HISTORY = 4, PHRASE = 5, SHOT = 6, MIC = 7, UNDO = 8, TARGET = 9, NAVER = 10;
+    public static final int COPY = 0, CUT = 1, PASTE = 2, GEMINI = 3, HISTORY = 4, PHRASE = 5, SELALL = 6, MIC = 7, UNDO = 8, TARGET = 9, NAVER = 10;
 
     private final int kind;
     private boolean active;   // 마이크 듣는 중 (빨간색)
@@ -24,7 +24,7 @@ public class IconView extends View {
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         p.setStrokeJoin(Paint.Join.ROUND);
-        String[] desc = {"복사", "잘라내기", "붙여넣기", "Gemini", "복사 기록", "상용구", "화면 캡처", "음성 입력", "되돌리기", "상황어", "네이버 검색 (쓴 글·선택한 글)"};
+        String[] desc = {"복사", "잘라내기", "붙여넣기", "Gemini", "복사 기록", "상용구", "전체 선택", "음성 입력", "되돌리기", "상황어", "네이버 검색 (쓴 글·선택한 글)"};
         setContentDescription(desc[kind]);
     }
 
@@ -141,16 +141,16 @@ public class IconView extends View {
                 p.setColor(Theme.ICON_LINE);
                 break;
             }
-            case SHOT: {
-                // 캡처: 네 귀퉁이 꺾쇠 + 가운데 점
-                float h = u * 2.6f, k = u * 1.1f;
-                c.drawLine(cx - h, cy - h, cx - h + k, cy - h, p); c.drawLine(cx - h, cy - h, cx - h, cy - h + k, p);
-                c.drawLine(cx + h, cy - h, cx + h - k, cy - h, p); c.drawLine(cx + h, cy - h, cx + h, cy - h + k, p);
-                c.drawLine(cx - h, cy + h, cx - h + k, cy + h, p); c.drawLine(cx - h, cy + h, cx - h, cy + h - k, p);
-                c.drawLine(cx + h, cy + h, cx + h - k, cy + h, p); c.drawLine(cx + h, cy + h, cx + h, cy + h - k, p);
-                p.setStyle(Paint.Style.FILL);
-                c.drawCircle(cx, cy, u * 0.8f, p);
-                p.setStyle(Paint.Style.STROKE);
+            case SELALL: {
+                // 전체 선택: 점선 네모 안에 글줄 세 개
+                float h = u * 2.7f;
+                r.set(cx - h, cy - h, cx + h, cy + h);
+                p.setPathEffect(new android.graphics.DashPathEffect(new float[]{u * 0.9f, u * 0.7f}, 0));
+                c.drawRoundRect(r, u * 0.4f, u * 0.4f, p);
+                p.setPathEffect(null);
+                c.drawLine(cx - u * 1.4f, cy - u * 1.1f, cx + u * 1.4f, cy - u * 1.1f, p);
+                c.drawLine(cx - u * 1.4f, cy, cx + u * 1.4f, cy, p);
+                c.drawLine(cx - u * 1.4f, cy + u * 1.1f, cx + u * 0.4f, cy + u * 1.1f, p);
                 break;
             }
             case HISTORY: {

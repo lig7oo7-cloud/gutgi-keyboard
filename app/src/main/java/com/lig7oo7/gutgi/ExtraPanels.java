@@ -30,7 +30,6 @@ public class ExtraPanels {
         CharSequence selectedText();
         void replaceWord(String word);
         void applySuggestion(Suggest.Item item);
-        void takeScreenshot();
         void toggleVoice();
         void undo(boolean redo);
         void openApp(String extra);
@@ -80,8 +79,8 @@ public class ExtraPanels {
         tabs[2] = new View(ctx);                                   // (예전 상용구 자리 — 클립보드로 합침)
         tabs[3] = toolIcon(IconView.TARGET, Theme.CHIP, v -> onTab(3));
         View naver = toolIcon(IconView.NAVER, Theme.CHIP, v -> host.naverSearch());
-        View shot = toolIcon(IconView.SHOT, Theme.CHIP, v -> { showKeyboard(); host.takeScreenshot(); });
         mic = toolIcon(IconView.MIC, Theme.CHIP, v -> host.toggleVoice());
+        View selAll = toolIcon(IconView.SELALL, Theme.PANEL_FUNC, v -> host.contextAction(android.R.id.selectAll));
         View copy = toolIcon(IconView.COPY, Theme.PANEL_FUNC, v -> host.contextAction(android.R.id.copy));
         View cut = toolIcon(IconView.CUT, Theme.PANEL_FUNC, v -> host.contextAction(android.R.id.cut));
         View paste = toolIcon(IconView.PASTE, Theme.PANEL_FUNC, v -> host.contextAction(android.R.id.paste));
@@ -89,7 +88,7 @@ public class ExtraPanels {
         undo.setOnLongClickListener(v -> { host.undo(true); Toast.makeText(ctx, "다시 실행", Toast.LENGTH_SHORT).show(); return true; });
 
         // 배치 순서 = Prefs.TOOLS 순서. 옵션창 › 툴바 설정에서 끈 것은 빼고, 남은 것끼리 같은 폭
-        View[] order = {tabs[0], tabs[1], tabs[3], naver, shot, mic, copy, cut, paste, undo};
+        View[] order = {tabs[0], tabs[1], tabs[3], naver, mic, selAll, copy, cut, paste, undo};
         for (int i = 0; i < order.length; i++) {
             if (!Prefs.tool[i]) continue;
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, px(barH), 1f);
